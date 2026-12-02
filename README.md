@@ -1,51 +1,80 @@
 # GDAF — Generative Design for Engineered Structures
 
-GDAF is a research framework for turning mechanical requirements into candidate geometries, screening them analytically, and verifying selected designs with finite element analysis. The work spans topology optimization, lattice and gyroid structures, and flexible 3D printed materials such as TPU and PolyJet systems.
+> **An independent research and engineering framework combining computational mechanics, generative design, material characterization, and experimental validation.**
 
-## Architecture
+GDAF aims to transform mechanical requirements into manufacturable geometries and predict their physical behavior through analytical modeling, finite element analysis, and experimentally informed material models.
+
+The project spans rigid structures, topology optimization, architected lattices, TPMS geometries, and nonlinear flexible materials.
+
+---
+
+## Core Engineering Capabilities
+
+- **Generative design & topology optimization** — requirement-driven geometry generation, structural screening, and CAD reconstruction.
+- **Computational mechanics** — linear and nonlinear finite element analysis, finite-strain mechanics, and mixed displacement–pressure formulations.
+- **Material characterization** — constitutive calibration, hyperelasticity, tension–compression asymmetry, and investigation of manufacturing-induced anisotropy.
+- **Complex geometry modeling** — lattice and gyroid structures, thin-wall discretization, geometry reconstruction, and mesh convergence.
+- **Virtual laboratory** — numerical representation of tensile, compression, and three-point bending experiments, including fixtures, contact, and measurement conditions.
+- **Scientific verification** — analytical benchmarks, independent numerical comparisons, regression testing, uncertainty assessment, and controlled experimental prediction.
+
+## System Architecture
+
+The framework connects engineering requirements, geometry generation, material models, numerical mechanics, and experimental evidence into a unified research workflow.
 
 ```mermaid
-flowchart LR
-  A[Design specification and load cases] --> B[Validated units and constraints]
-  B --> C[Generate and optimize candidates]
-  C --> D[Analytical screening]
-  D --> E[Mesh and CalculiX FEA]
-  E --> F[Manufacturability and geometry checks]
-  F --> G[CAD exports and traceable report]
-  E --> H[Material calibration and experimental comparison]
-  H --> C
+flowchart TD
+    A["Engineering Requirements"] --> B["Material & Manufacturing Characterization"]
+    B --> C["Geometry Generation / Reconstruction"]
+    C --> D["Analytical Screening & Numerical Mechanics"]
+    D --> E["Finite Element Analysis"]
+    E --> F["Verification & Experimental Comparison"]
+    F --> G["Engineering Assessment & CAD Output"]
 ```
 
-The v0.4 workflow validates the specification, records candidate decisions in a replayable ledger, uses a fast analytical screen, and escalates promising candidates to a higher fidelity CalculiX solve. A design is gated by simulation and manufacturing checks before release. Flexible material work adds constitutive calibration and finite strain response analysis.
+The rigid-material workflow combines analytical screening with higher-fidelity CalculiX simulations.
 
-## FEA and validation pipeline
+Ongoing flexible-material research extends the framework through custom nonlinear mechanics, constitutive calibration, and advanced geometry discretization.
 
-1. Define geometry, material card, supports, loads, and engineering limits with explicit units.
-2. Generate candidate shapes and screen them against analytical bounds.
-3. Mesh selected designs and solve with CalculiX; compare the FEA response with the analytical screen.
-4. Record mesh and fixture assumptions, stress exclusions, design history, and exported geometry.
-5. Record the material, print process, fixture, and measurement provenance used for comparison.
+## Selected Results and Verification
 
-## Results and evidence
+| Case | Numerical evidence | Scope |
+| :--- | :--- | :--- |
+| Optimized wall bracket | **29.82 g** mass; **0.4601 mm** displacement; **14.13 MPa** peak stress | Archived simulation under a specified 400 N load and fixture, excluding the designated clamp stress region |
+| Nonlinear tensile analysis | **0.016%** force variation between tested mesh resolutions | Synthetic numerical verification |
+| Three-point bending | Mesh agreement within **0.6%** | Selected synthetic nonlinear contact benchmark |
+| Production regression | **52/52** test files passed | Verified integration revision |
+| Flexible material characterization | Multi-mode calibration and finite-strain response | Ongoing numerical and experimental research |
 
-| Case | Reported numerical result | Scope |
-| --- | --- | --- |
-| Optimized wall bracket | 29.82 g mass; 0.4601 mm deflection; 14.13 MPa peak stress outside the excluded clamp zone | Archived simulation for a 400 N downward shelf load and its stated fixture |
-| Flexible material response | Constitutive calibration and finite strain reaction workflow | Synthetic examples in the project validation suite |
+> Numerical verification results demonstrate performance on specific computational benchmarks and should not be interpreted as universal physical prediction accuracy.
 
-The wall bracket figures come from its archived simulation with the stated fixture and load.
+## Current Research
 
-## Sanitized workflow example
+The current research focuses on improving physical prediction of additively manufactured flexible structures, particularly TPU.
 
-```text
-Input: a generic bracket envelope, material card, support faces, and load case
-Generate: candidate topology and printable geometry
-Screen: mass, displacement, stress, and analytical bounds
-Verify: independent mesh and CalculiX solve
-Report: assumptions, results, CAD exports, and unresolved validation items
-```
+Key research questions include:
 
-Research continues on nonlinear flexible materials and experimental comparison toward publication.
+- Transferability of bulk material characterization to thin printed features.
+- Interaction between internal geometry and nonlinear constitutive behavior.
+- Manufacturing-induced anisotropy and geometric imperfections.
+- Reliable simulation of thin-walled and nearly incompressible structures.
+- Experimental measurement, fixture effects, and uncertainty.
+- Progressive prediction improvement through controlled laboratory experiments.
 
-Public showcase repository. Source code is maintained privately.
+The project is progressing toward university laboratory validation using material characterization and structured TPU specimens under multiple loading conditions.
+
+The validation methodology separates calibration data from independent prediction targets and preserves frozen predictions before experimental outcomes are revealed.
+
+## Research Objective
+
+Develop a generalizable engineering framework capable of predicting and eventually optimizing manufactured structures based on their geometry, material behavior, manufacturing process, and mechanical requirements.
+
+The long-term objective is to unify rigid and flexible material design within a physically informed computational framework.
+
+## Project Status
+
+**Active independent research and development.**
+
+This repository is a public technical showcase. Research implementations, experimental datasets, and production source code are maintained privately.
+
+Development continues toward experimental validation and potential scientific publication.
 
