@@ -1,10 +1,14 @@
 # GDAF — Generative Design for Engineered Structures
 
-> **An independent research and engineering framework combining computational mechanics, generative design, material characterization, and experimental validation.**
+> **An independent research framework combining computational mechanics, generative design, and material characterization with a structured laboratory validation program.**
 
 GDAF aims to transform mechanical requirements into manufacturable geometries and predict their physical behavior through analytical modeling, finite element analysis, and experimentally informed material models.
 
 The project spans rigid structures, topology optimization, architected lattices, TPMS geometries, and nonlinear flexible materials.
+
+![GDAF Studio view of the wall bracket baseline](assets/gdaf-studio-wall-bracket-v2.png)
+
+*GDAF Studio baseline run: 30.8 g, 42% lighter than the conventional design, with both load cases verified. A separate refined mesh run reaches 29.82 g.*
 
 ---
 
@@ -42,10 +46,10 @@ Ongoing flexible-material research extends the framework through custom nonlinea
 | Optimized wall bracket | **29.82 g** mass; **0.4601 mm** displacement; **14.13 MPa** peak stress | Archived simulation under a specified 400 N load and fixture, excluding the designated clamp stress region |
 | Nonlinear tensile analysis | **0.016%** force variation between tested mesh resolutions | Synthetic numerical verification |
 | Three-point bending | Mesh agreement within **0.6%** | Selected synthetic nonlinear contact benchmark |
-| Production regression | **52/52** test files passed | Verified integration revision |
+| Automated regression suite | **52/52** test files passed | Verified integration snapshot |
 | Flexible material characterization | Multi-mode calibration and finite-strain response | Ongoing numerical and experimental research |
 
-> Numerical verification results demonstrate performance on specific computational benchmarks and should not be interpreted as universal physical prediction accuracy.
+> These results describe the listed simulation and regression cases; laboratory validation is tracked separately.
 
 ## Current Research
 
@@ -64,17 +68,10 @@ The project is progressing toward university laboratory validation using materia
 
 The validation methodology separates calibration data from independent prediction targets and preserves frozen predictions before experimental outcomes are revealed.
 
-## Research Objective
-
-Develop a generalizable engineering framework capable of predicting and eventually optimizing manufactured structures based on their geometry, material behavior, manufacturing process, and mechanical requirements.
-
-The long-term objective is to unify rigid and flexible material design within a physically informed computational framework.
-
 ## Project Status
 
 **Active independent research and development.**
 
-This repository is a public technical showcase. Research implementations, experimental datasets, and production source code are maintained privately.
+This repository is a public technical showcase. Research implementations and experimental datasets are maintained privately.
 
 Development continues toward experimental validation and potential scientific publication.
-
